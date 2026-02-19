@@ -1,0 +1,25 @@
+<h2>Kitap Düzenleme Sayfası</h2>
+
+<form action="/Kitap/Guncelle/@Model.Id" method="post">
+    <div class="form-group">
+        <label for="Id">Id:</label>
+        <input type="number" id="Id" name="Id" class="form-control" value="@Model.Id" required />
+    </div>
+    <div class="form-group">
+        <label for="Ad">Ad:</label>
+        <input type="text" id="Ad" name="Ad" class="form-control" value="@Model.Ad" required />
+    </div>
+    <div class="form-group">
+        <label for="Yazar">Yazar:</label>
+        <input type="text" id="Yazar" name="Yazar" class="form-control" value="@Model.Yazar" required />
+    </div>
+    <div class="form-group">
+        <label for="Kategori">Kategori:</label>
+        <input type="text" id="Kategori" name="Kategori" class="form-control" value="@Model.Kategori" required />
+    </div>
+    <div class="form-group">
+        <label for="SayfaSayisi">Sayfa Sayısı:</label>
+        <input type="number" id="SayfaSayisi" name="SayfaSayisi" class="form-control" value="@Model.SayfaSayisi" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Güncelle</button>
+</form>

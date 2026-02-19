@@ -1,0 +1,110 @@
+﻿@model List<Ogenci>
+
+<h2>Öğrenciler Sayfası</h2>
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Öğrenci Kartı</title>
+    <style>
+        .card {
+            width: 350px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card-header {
+            background: #4e73df;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .info {
+            margin-bottom: 15px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #4e73df;
+        }
+
+        .value {
+            margin-left: 5px;
+        }
+
+        .card-footer {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fc;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: flex-start;
+        }
+    </style>
+</head>
+<body>
+    <a href="/Ogrenci/Ekle" class="btn btn-success">Yeni Öğrenci Ekle</a>
+    <br>
+    <br>
+<div class="card-container">
+    
+@foreach (var ogrenci in Model)
+{
+    <div class="card">
+        <div class="card-header">
+            ÖĞRENCİ KARTI
+        </div>
+        <div class="card-body">
+            <div class="info">
+                <span class="label">Id:</span>
+                <span class="value">@ogrenci.Id</span>
+            </div>
+            <div class="info">
+                <span class="label">Ad Soyad:</span>
+                <span class="value">@ogrenci.Ad @ogrenci.Soyad</span>
+            </div>
+            <div class="info">
+                <span class="label">Öğrenci No:</span>
+                <span class="value">@ogrenci.OkulNo</span>
+            </div>
+            <div class="info">
+                <span class="label">Sınıf:</span>
+                <span class="value">@ogrenci.Sinif</span>
+            </div>
+            <div>
+                <a href="/Ogrenci/Guncelle/@ogrenci.Id" class="btn btn-primary">Düzenle</a>
+                <a href="/Ogrenci/Sil/@ogrenci.Id" class="btn btn-danger">Sil</a>
+            </div>
+        </div>
+        <div class="card-footer">
+            © 2026 Okul Yönetimi
+        </div>
+    </div>
+}
+</div>
+
+
+</body>
+</html>

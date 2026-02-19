@@ -1,0 +1,30 @@
+﻿@model List<Kitap>
+
+<h2>Kitaplar Sayfası</h2>
+
+<table class="table">
+    <a href="/Kitap/Ekle" class="btn btn-success">Yeni Kitap Ekle</a>
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Ad</th>
+            <th>Yazar</th>
+            <th>Kategori</th>
+            <th>Sayfa Sayısı</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var kitap in Model)
+        {
+            <tr>
+                <td>@kitap.Id</td>
+                <td>@kitap.Ad</td>
+                <td>@kitap.Yazar</td>
+                <td>@kitap.Kategori</td>
+                <td>@kitap.SayfaSayisi</td>
+                <td><a href="/Kitap/Guncelle/@kitap.Id" class="btn btn-primary">Düzenle</a></td>
+                <td><a href="/Kitap/Sil/@kitap.Id" class="btn btn-danger">Sil</a></td>
+                
+            </tr>
+        }
+    </tbody>
